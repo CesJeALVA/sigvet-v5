@@ -1,0 +1,19 @@
+name: sigvet-v5
+
+services:
+  sigvet:
+    build: .
+    container_name: sigvet-v5
+    ports:
+      - "8081:8080"
+    environment:
+      # CAMBIA este valor por una cadena larga y secreta
+      SIGVET_SECRET: "${SIGVET_SECRET:-cambia-este-secreto}"
+      # 1 = carga catálogo y clientes de demostración (úsalo solo en pruebas)
+      SIGVET_DEMO: "${SIGVET_DEMO:-1}"
+    volumes:
+      - sigvet_v5_data:/app/storage
+    restart: unless-stopped
+
+volumes:
+  sigvet_v5_data:
